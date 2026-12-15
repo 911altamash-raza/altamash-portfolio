@@ -133,11 +133,17 @@ export default function About() {
                 width: '100%',
               }}
             >
-              <div className="overflow-hidden" style={{ aspectRatio: '4/5' }}>
+              <div
+                className="relative overflow-hidden"
+                style={{
+                  aspectRatio: '4/5',
+                  background: 'radial-gradient(ellipse at 50% 35%, rgba(167,139,250,0.2), transparent 58%), linear-gradient(160deg, #171923, #0b0c10)',
+                }}
+              >
                 <img
-                  src="/about-profile.jpg"
-                  alt="Altamash Raza - Developer Workspace"
-                  className="w-full h-full object-cover transition-transform duration-300"
+                  src={`${import.meta.env.BASE_URL}altamash-portrait.png`}
+                  alt="Portrait of Altamash Raza"
+                  className="absolute inset-0 h-full w-full object-contain object-bottom transition-transform duration-300"
                   loading="lazy"
                 />
               </div>

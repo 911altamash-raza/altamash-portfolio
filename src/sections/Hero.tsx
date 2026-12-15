@@ -1,13 +1,14 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { Github, Linkedin, Twitter, Instagram, ChevronDown, ExternalLink, Mail } from 'lucide-react'
-
-const typingTexts = [
-  'Front-End Developer',
-  'Web Designer',
-  'AI Automation Learner',
-  'Prompt Engineer',
-]
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Github,
+  Instagram,
+  Linkedin,
+  Mail,
+  Twitter,
+} from 'lucide-react'
 
 const socialLinks = [
   { icon: Github, href: 'https://github.com/altamashraza', label: 'GitHub' },
@@ -17,201 +18,148 @@ const socialLinks = [
 ]
 
 export default function Hero() {
-  const [typedText, setTypedText] = useState('')
-  const [textIndex, setTextIndex] = useState(0)
-  const [isDeleting, setIsDeleting] = useState(false)
   const heroRef = useRef<HTMLElement>(null)
 
-  // Typing effect
   useEffect(() => {
-    const currentText = typingTexts[textIndex]
-    const typeSpeed = isDeleting ? 50 : 100
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const timer = setTimeout(() => {
-      if (!isDeleting) {
-        setTypedText(currentText.substring(0, typedText.length + 1))
-        if (typedText.length + 1 === currentText.length) {
-          setTimeout(() => setIsDeleting(true), 2000)
-        }
-      } else {
-        setTypedText(currentText.substring(0, typedText.length - 1))
-        if (typedText.length - 1 === 0) {
-          setIsDeleting(false)
-          setTextIndex((prev) => (prev + 1) % typingTexts.length)
-        }
-      }
-    }, typeSpeed)
-
-    return () => clearTimeout(timer)
-  }, [typedText, textIndex, isDeleting])
-
-  // Entrance animation
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ delay: 0.3 })
-
-      tl.fromTo('.hero-overline', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' })
-        .fromTo('.hero-name', { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: 'power3.out' }, '-=0.5')
-        .fromTo('.hero-subtitle', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, '-=0.5')
-        .fromTo('.hero-typing', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, '-=0.4')
-        .fromTo('.hero-buttons', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, '-=0.3')
-        .fromTo('.hero-socials', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, '-=0.3')
+    const context = gsap.context(() => {
+      gsap.fromTo(
+        '.hero-reveal',
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.75, stagger: 0.1, ease: 'power3.out' }
+      )
+      gsap.fromTo(
+        '.hero-portrait',
+        { y: 28, opacity: 0, scale: 0.98 },
+        { y: 0, opacity: 1, scale: 1, duration: 1, delay: 0.2, ease: 'power3.out' }
+      )
     }, heroRef)
 
-    return () => ctx.revert()
+    return () => context.revert()
   }, [])
-
-  const scrollToSection = (href: string) => {
-    const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
-  }
 
   return (
     <section
       ref={heroRef}
-      className="relative min-h-screen flex items-center overflow-hidden"
       id="hero"
+      className="relative isolate min-h-screen overflow-hidden"
+      style={{ backgroundColor: 'var(--bg-primary)' }}
     >
-      {/* Video Background */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        className="absolute inset-0 w-full h-full object-cover"
-        style={{ zIndex: 0 }}
-        aria-hidden="true"
-      >
-        <source src="/aurora-gradient-cinematic.mp4" type="video/mp4" />
-      </video>
-
-      {/* Dark Overlay Gradient */}
       <div
-        className="absolute inset-0"
+        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
         style={{
-          zIndex: 1,
-          background: 'linear-gradient(to top right, rgba(11,12,16,0.88) 0%, rgba(11,12,16,0.5) 50%, rgba(11,12,16,0.2) 100%)',
+          background:
+            'radial-gradient(ellipse at 74% 48%, rgba(108,76,176,0.2), transparent 38%), radial-gradient(ellipse at 12% 8%, rgba(34,211,238,0.07), transparent 32%)',
         }}
       />
-
-      {/* Content */}
-      <div className="relative section-container w-full" style={{ zIndex: 2, paddingTop: '72px' }}>
-        <div className="max-w-2xl">
-          <p className="hero-overline overline mb-6 opacity-0">Altamash Raza</p>
+      <div className="section-container relative grid min-h-screen items-center gap-8 pt-24 pb-10 md:grid-cols-[1.15fr_0.85fr] md:gap-0">
+        <div className="relative z-10 max-w-2xl">
+          <p className="hero-reveal overline mb-6">Altamash Raza · Digital Portfolio</p>
 
           <h1
-            className="hero-name font-display font-bold text-glow opacity-0"
+            className="hero-reveal font-display font-bold"
             style={{
-              fontSize: 'clamp(42px, 6vw, 72px)',
-              letterSpacing: '-2px',
-              lineHeight: 1.1,
+              fontSize: 'clamp(40px, 5vw, 72px)',
+              letterSpacing: '-0.055em',
+              lineHeight: 1.02,
               color: 'var(--text-primary)',
             }}
           >
-            Front-End Developer
+            Thoughtful design.
             <br />
-            <span className="gradient-text">& Designer</span>
+            <span className="gradient-text">Clean code.</span>
           </h1>
 
           <p
-            className="hero-subtitle font-body mt-6 opacity-0"
+            className="hero-reveal mt-6 max-w-xl font-body"
             style={{
-              fontSize: '18px',
+              fontSize: 'clamp(16px, 1.8vw, 19px)',
               color: 'var(--text-secondary)',
-              maxWidth: '480px',
-              lineHeight: 1.7,
+              lineHeight: 1.75,
             }}
           >
-            Crafting pixel-perfect interfaces and intelligent web experiences.
+            I&apos;m a front-end developer and web designer creating modern, responsive websites
+            with a focus on the details that make them feel effortless.
           </p>
 
-          {/* Typing Animation */}
-          <div className="hero-typing mt-4 opacity-0" style={{ minHeight: '32px' }}>
-            <span
-              className="font-mono text-sm"
-              style={{ color: 'var(--accent-purple)', letterSpacing: '0.5px' }}
-            >
-              {typedText}
-              <span
-                className="inline-block w-[2px] h-5 ml-1 align-middle"
-                style={{
-                  backgroundColor: 'var(--accent-purple)',
-                  animation: 'blink 1s step-end infinite',
-                }}
-              />
-            </span>
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="hero-buttons flex flex-wrap gap-4 mt-8 opacity-0">
-            <button
-              className="btn-primary"
-              onClick={() => scrollToSection('#projects')}
-            >
-              <ExternalLink size={16} />
-              View Projects
-            </button>
-            <button
-              className="btn-secondary"
-              onClick={() => scrollToSection('#contact')}
-            >
+          <div className="hero-reveal mt-8 flex flex-wrap gap-3">
+            <a className="btn-primary" href="#projects">
+              Explore my work
+              <ArrowDown size={16} />
+            </a>
+            <a className="btn-secondary" href="#contact">
               <Mail size={16} />
-              Contact Me
-            </button>
+              Get in touch
+            </a>
           </div>
 
-          {/* Social Icons */}
-          <div className="hero-socials flex gap-3 mt-10 opacity-0">
-            {socialLinks.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                className="flex items-center justify-center w-10 h-10 rounded-full transition-all duration-200 hover:scale-110"
-                style={{
-                  border: '1px solid rgba(240,240,240,0.15)',
-                  color: 'var(--text-secondary)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--accent-purple)'
-                  e.currentTarget.style.color = 'var(--accent-purple)'
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(240,240,240,0.15)'
-                  e.currentTarget.style.color = 'var(--text-secondary)'
-                }}
-              >
-                <social.icon size={16} />
-              </a>
-            ))}
+          <div className="hero-reveal mt-10 flex items-center gap-3">
+            <span
+              className="font-mono text-xs uppercase"
+              style={{ color: 'var(--text-muted)', letterSpacing: '1.5px' }}
+            >
+              Find me
+            </span>
+            <span className="h-px w-8" style={{ background: 'var(--glass-border-hover)' }} />
+            <div className="flex gap-2">
+              {socialLinks.map(({ icon: Icon, href, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:text-white"
+                  style={{
+                    border: '1px solid var(--glass-border)',
+                    color: 'var(--text-secondary)',
+                  }}
+                >
+                  <Icon size={16} />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div
+          className="hero-portrait relative mx-auto flex h-[35vh] min-h-[260px] max-h-[360px] w-full max-w-[540px] items-end justify-center md:h-[75vh] md:min-h-[540px] md:max-h-[780px]"
+        >
+          <div
+            className="absolute bottom-[5%] left-1/2 aspect-square w-[82%] -translate-x-1/2 rounded-full"
+            aria-hidden="true"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(167,139,250,0.22) 0%, rgba(96,165,250,0.08) 48%, transparent 72%)',
+              filter: 'blur(8px)',
+            }}
+          />
+          <div
+            className="absolute bottom-[4%] left-1/2 aspect-square w-[78%] -translate-x-1/2 rounded-full border"
+            aria-hidden="true"
+            style={{ borderColor: 'rgba(167,139,250,0.16)' }}
+          />
+          <img
+            src={`${import.meta.env.BASE_URL}altamash-portrait.png`}
+            alt="Altamash Raza, front-end developer and web designer"
+            className="relative z-10 h-full w-full object-contain object-bottom drop-shadow-[0_30px_55px_rgba(0,0,0,0.45)]"
+            fetchPriority="high"
+          />
+          <div
+            className="absolute bottom-8 right-1 z-20 hidden items-center gap-2 rounded-full px-4 py-2 font-mono text-[11px] uppercase tracking-[0.12em] backdrop-blur-md sm:flex md:right-0"
+            style={{
+              backgroundColor: 'rgba(17,19,24,0.82)',
+              border: '1px solid var(--glass-border)',
+              color: 'var(--text-secondary)',
+            }}
+          >
+            Web developer
+            <ArrowUpRight size={14} style={{ color: 'var(--accent-cyan)' }} />
           </div>
         </div>
       </div>
-
-      {/* Scroll Indicator */}
-      <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-        style={{ zIndex: 2 }}
-      >
-        <span className="font-mono text-xs uppercase" style={{ color: 'var(--text-muted)', letterSpacing: '2px' }}>
-          Scroll
-        </span>
-        <ChevronDown
-          size={20}
-          style={{ color: 'var(--text-muted)' }}
-          className="animate-bounce"
-        />
-      </div>
-
-      <style>{`
-        @keyframes blink {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0; }
-        }
-      `}</style>
     </section>
   )
 }

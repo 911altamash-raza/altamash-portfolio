@@ -15,7 +15,7 @@ interface Project {
 
 const projects: Project[] = [
   {
-    image: '/project-personal-intro.jpg',
+    image: 'project-personal-intro.jpg',
     title: 'Personal Introduction Website',
     description:
       'A beautifully designed personal introduction website built to showcase identity, skills, and passion for web development. Features smooth animations and a modern dark aesthetic.',
@@ -23,7 +23,7 @@ const projects: Project[] = [
     liveUrl: 'https://dev-altamash-intro.pantheonsite.io/',
   },
   {
-    image: '/project-developer-portfolio.jpg',
+    image: 'project-developer-portfolio.jpg',
     title: 'Developer Portfolio',
     description:
       'A comprehensive developer portfolio website featuring multiple sections, project showcases, and interactive elements. Built with responsive design principles and optimized for performance.',
@@ -127,7 +127,7 @@ export default function Projects() {
                 style={{ aspectRatio: '16/9', borderRadius: 'var(--card-radius) var(--card-radius) 0 0' }}
               >
                 <img
-                  src={project.image}
+                  src={`${import.meta.env.BASE_URL}${project.image}`}
                   alt={project.title}
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                   loading="lazy"
