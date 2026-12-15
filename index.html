@@ -53,7 +53,19 @@
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>AR</text></svg>" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main style="min-height:100vh;display:grid;place-items:center;padding:32px;background:#0b0c10;color:#f0f0f0;font-family:Inter,system-ui,sans-serif">
+        <section style="max-width:560px">
+          <p style="color:#a78bfa;font:500 12px monospace;letter-spacing:2px;text-transform:uppercase">Altamash Raza · Portfolio</p>
+          <h1 style="font-size:clamp(28px,6vw,42px);line-height:1.15">Start the portfolio with Vite</h1>
+          <p style="color:#b4b8c2;line-height:1.7">This React and TypeScript project cannot run through a plain static server such as VS Code Live Server. That server cannot compile the app's TypeScript modules, which can leave the page blank.</p>
+          <p style="color:#b4b8c2;line-height:1.7">Open a terminal in the project folder and run:</p>
+          <pre style="overflow:auto;padding:16px;border:1px solid #34313e;border-radius:8px;background:#111318;color:#c4b5fd"><code>npm install
+npm run dev</code></pre>
+          <p style="color:#b4b8c2;line-height:1.7">Then open the local URL printed by Vite (normally <strong style="color:#f0f0f0">http://localhost:3000</strong>).</p>
+        </section>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
